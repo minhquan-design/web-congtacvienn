@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOCKET GOLD NOLLAND — Cổng Cộng Tác Viên</title>
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --panel: #141419;
+      --panel-2: #1c1c24;
+      --gold: #f3c65f;
+      --gold-2: #c9922b;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --border: rgba(243, 198, 95, 0.25);
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: radial-gradient(circle at top, #1d170b 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 20px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+    .gold-text { background: linear-gradient(135deg, #ffe599, var(--gold), var(--gold-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #111; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+    .btn.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn.locked { opacity: .6; }
+    .input, select { width: 100%; background: var(--panel-2); border: 1px solid rgba(255,255,255,.12); color: var(--text); border-radius: 10px; padding: 10px 12px; margin-top: 6px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .auth-box { max-width: 460px; margin: 40px auto; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel-2); color: var(--muted); font-weight: 700; cursor: pointer; }
+    .tab.active { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #111; border-color: transparent; }
+    .banner { background: linear-gradient(135deg, rgba(243,198,95,.18), rgba(201,146,43,.06)); border: 1px solid var(--gold); border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .nav button { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-weight: 600; cursor: pointer; }
+    .nav button.active { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #111; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(243,198,95,.16); color: var(--gold); border: 1px solid var(--border); }
+    .kpi-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--gold); margin: 6px 0; }
+    .msg { margin-top: 10px; font-size: 13px; color: var(--gold); }
+    .msg.err { color: var(--danger); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- AUTH SECTION -->
+    <div id="authSection" class="card auth-box">
+      <h1 class="gold-text" style="font-size:24px;text-align:center;">LOCKET GOLD NOLLAND</h1>
+      <p style="text-align:center;color:var(--muted);font-size:13px;margin:6px 0 18px;">Cổng Cộng Tác Viên (Mặc định cấp bậc S1)</p>
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" onclick="switchAuth('login')">Đăng nhập</button>
+        <button id="tabRegister" class="tab" onclick="switchAuth('register')">Đăng ký</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <label>Gmail <input class="input" type="email" id="loginEmail" required placeholder="ctv@gmail.com" /></label>
+        <label>Mật khẩu <input class="input" type="password" id="loginPass" required placeholder="••••••••" /></label>
+        <button class="btn" style="width:100%;margin-top:16px;" type="submit">Đăng nhập</button>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <label>Tên đăng nhập <input class="input" type="text" id="regUsername" required placeholder="vd: minhquan_s1" /></label>
+        <label>Gmail <input class="input" type="email" id="regEmail" required placeholder="email@gmail.com" /></label>
+        <label>Mật khẩu <input class="input" type="password" id="regPass" required minlength="6" placeholder="Ít nhất 6 ký tự" /></label>
+        <label>Xác nhận lại mật khẩu <input class="input" type="password" id="regConfirm" required placeholder="Nhập lại mật khẩu" /></label>
+        <label>Số điện thoại <input class="input" type="tel" id="regPhone" required placeholder="09xxxxxxxx" /></label>
+        <button class="btn" style="width:1
